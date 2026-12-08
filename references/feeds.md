@@ -25,7 +25,12 @@ https://cdn.streamlike.com/ws/rss?playlist_id=PLAYLIST_ID&profile_id=PROFILE_ID
 An mRSS 2.0 feed of a playlist or a company, filtered like `/ws/playlist` (`company_id`,
 `playlist_id`, `lng`, `query`, `orderby`, `sortorder`, `offset` (`page`, deprecated), `pagesize`). Only online media are
 included. Specification: `http://www.rssboard.org/media-rss`. A `playlist_id` always wins over a
-`query`: the search term is read only when no playlist is given.
+`query`: the search term is read only when no playlist is given. As on `/ws/playlist`, a `query`
+over 255 characters answers `404` (webservices 5.30).
+
+`lng` here and on `/ws/podcast` keeps the media offered in that language — main language or any
+other the media lists — and an item whose media is translated in it carries the translated
+`<title>` and `<description>` (webservices 5.28).
 
 Three things in the items are not what a feed reader assumes:
 
@@ -150,6 +155,11 @@ GET /medias/{media_id}/scorm
 
 Returns a SCORM 1.2 package (ZIP) wrapping the media in an iframe — the shape an LMS expects for
 e-learning catalogs.
+
+The player parameters you add to the query string (`skin`, `pid`, `autostart`, `muted`…) are
+written into the address of that iframe. From API 5.89 only the parameters the player knows go
+through: an unknown name and a value sent as a list are dropped, and `med_id`, `permalink` and
+`live_id` are ignored — the package always plays the media of the path.
 
 ## Social platforms
 

@@ -24,7 +24,9 @@ Two rules that follow from that table, and that no integration may break:
 - **the REST API never runs in a browser, a mobile app or anything the end user controls.** An API
   key acts as the user who created it — with every right of that account unless the key was
   restricted to a list of roles (API 5.30): reading it out of a bundle means handing over
-  everything the key may do. Front ends talk to your own backend; your backend talks to the API,
+  everything the key may do. Front ends talk to your own backend; your backend talks to the API.
+  The API backs this up: a browser on any other site than the Streamlike back-office gets no
+  CORS answer from it, so a cross-origin call fails before it reads anything,
 - **the webservices are the read path; the API is for writes and for what must stay protected.**
   Anything a visitor's page view or app screen needs — a catalog page, a media page, a player, a
   search, a feed — reads `/ws/*`. They are anonymous, read the published catalog from an index
@@ -97,7 +99,7 @@ inside the reference files — is given from the root of the skill folder.
 | File | Contents |
 | --- | --- |
 | `references/webservices.md` | The 15 `/ws/*` endpoints, parameters, response shapes and absence rules, paging, XML, error behaviour |
-| `references/api.md` | REST API: authentication, keys restricted to a few roles, conventions, `fields`/`range`/`sorts`, errors, maintenance windows and the platform mode, responses that surprise, multipart, audio tracks, audio versions of a video, synthetic-voice dubbing, tokens, encoding version, endpoint map |
+| `references/api.md` | REST API: authentication, keys restricted to a few roles, conventions, `fields`/`range`/`sorts`, errors, maintenance windows and the platform mode, responses that surprise, multipart, audio tracks, audio versions of a video, synthetic-voice dubbing and audio description, tokens, encoding version, endpoint map |
 | `references/player-embed.md` | Player URLs, the full parameter table, `postMessage` control, keyboard shortcuts, oEmbed |
 | `references/js-sdk.md` | `js-streamlike-sdk`: install, functions, playlist player, when it is the right tool |
 | `references/playback.md` | HLS/CMAF delivery, multiple audio tracks, subtitles, waveform peaks, native players, offline pitfalls |
